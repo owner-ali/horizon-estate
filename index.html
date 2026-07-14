@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizon Estates | Luxury Homes for Modern Living</title>
+<meta name="description" content="Horizon Estates — find your dream home today. Luxury villas, apartments, and commercial properties curated by the world's leading agents.">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ LOADING SCREEN ============ -->
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <span class="loader-mark">H</span>
+    <div class="loader-line"><span></span></div>
+    <p class="loader-text">HORIZON ESTATES</p>
+  </div>
+</div>
+
+<!-- ============ CURSOR GLOW ============ -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- ============ SCROLL PROGRESS ============ -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ============ HEADER / NAVBAR ============ -->
+<header class="navbar" id="navbar">
+  <nav class="nav-container">
+    <a href="#home" class="logo" aria-label="Horizon Estates home">
+      <span class="logo-mark"><i class="fa-solid fa-house"></i></span>
+      <span class="logo-text">Horizon <em>Estates</em></span>
+    </a>
+
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#properties" class="nav-link">Properties</a></li>
+      <li><a href="#agents" class="nav-link">Agents</a></li>
+      <li><a href="#services" class="nav-link">Services</a></li>
+      <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="btn btn-ghost" id="loginBtn">Login</button>
+      <a href="#contact" class="btn btn-gold">Get Started</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- ============ HERO SECTION ============ -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-particles" id="heroParticles"></div>
+    <div class="horizon-line"></div>
+  </div>
+
+  <div class="hero-content container">
+    <p class="eyebrow reveal-up">Boutique Real Estate, Est. 2010</p>
+    <h1 class="hero-title reveal-up">
+      Luxury Homes for<br><span class="typing" id="typingText"></span>
+    </h1>
+    <p class="hero-subtitle reveal-up">Find premium apartments, villas, commercial buildings and luxury homes around the world — curated for the way you actually live.</p>
+
+    <div class="hero-buttons reveal-up">
+      <a href="#properties" class="btn btn-gold btn-lg ripple">Explore Properties</a>
+      <a href="#contact" class="btn btn-outline btn-lg ripple">Book Consultation</a>
+    </div>
+
+    <!-- Search Box -->
+    <form class="search-box reveal-up" id="searchForm">
+      <div class="search-field">
+        <label for="propType"><i class="fa-solid fa-building"></i> Property Type</label>
+        <select id="propType">
+          <option>Any Type</option>
+          <option>Villa</option>
+          <option>Apartment</option>
+          <option>Commercial</option>
+          <option>Beach House</option>
+          <option>Mountain House</option>
+        </select>
+      </div>
+      <div class="search-divider"></div>
+      <div class="search-field">
+        <label for="propLocation"><i class="fa-solid fa-location-dot"></i> Location</label>
+        <input type="text" id="propLocation" placeholder="City, neighborhood...">
+      </div>
+      <div class="search-divider"></div>
+      <div class="search-field">
+        <label for="propBudget"><i class="fa-solid fa-sack-dollar"></i> Budget</label>
+        <select id="propBudget">
+          <option>Any Budget</option>
+          <option>$200k - $500k</option>
+          <option>$500k - $1M</option>
+          <option>$1M - $5M</option>
+          <option>$5M+</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-gold search-btn ripple"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+    </form>
+  </div>
+
+  <div class="scroll-cue">
+    <span></span>
+    <p>Scroll</p>
+  </div>
+</section>
+
+<!-- ============ FEATURED PROPERTIES ============ -->
+<section class="properties" id="properties">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <p class="eyebrow">Curated Listings</p>
+      <h2>Featured Properties</h2>
+      <p class="section-sub">A hand-picked selection of the world's most desirable addresses, refreshed weekly by our acquisitions team.</p>
+    </div>
+
+    <div class="filter-bar reveal-up" id="filterBar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="villa">Villas</button>
+      <button class="filter-btn" data-filter="apartment">Apartments</button>
+      <button class="filter-btn" data-filter="commercial">Commercial</button>
+      <button class="filter-btn" data-filter="beach">Beach Houses</button>
+    </div>
+
+    <div class="property-grid" id="propertyGrid"><!-- injected by JS --></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT SECTION ============ -->
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-image reveal-left">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=900&auto=format&fit=crop" alt="Horizon Estates headquarters interior" loading="lazy">
+      <div class="about-badge">
+        <i class="fa-solid fa-award"></i>
+        <div><strong>#1</strong><span>Luxury Brokerage 2025</span></div>
+      </div>
+    </div>
+
+    <div class="about-content reveal-right">
+      <p class="eyebrow">Who We Are</p>
+      <h2>Fifteen years of finding homes that fit real lives</h2>
+      <p>Horizon Estates was founded on a simple idea: buying a home should feel like being understood, not sold to. Our agents pair deep local knowledge with a private network of off-market listings, so every client sees homes that actually match their brief — not just what's trending.</p>
+      <p>From beachfront retreats to city-center penthouses, we handle acquisition, negotiation, legal and financing under one roof.</p>
+
+      <div class="counters">
+        <div class="counter-item">
+          <h3><span class="counter" data-target="500">0</span>+</h3>
+          <p>Luxury Homes</p>
+        </div>
+        <div class="counter-item">
+          <h3><span class="counter" data-target="120">0</span>+</h3>
+          <p>Expert Agents</p>
+        </div>
+        <div class="counter-item">
+          <h3><span class="counter" data-target="25">0</span>+</h3>
+          <p>Cities</p>
+        </div>
+        <div class="counter-item">
+          <h3><span class="counter" data-target="15">0</span>+</h3>
+          <p>Years Experience</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section class="why-us" id="why">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <p class="eyebrow">The Horizon Standard</p>
+      <h2>Why Choose Us</h2>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-card reveal-up">
+        <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>Verified Properties</h3>
+        <p>Every listing is inspected and title-verified before it reaches you.</p>
+      </div>
+      <div class="feature-card reveal-up">
+        <div class="feature-icon"><i class="fa-solid fa-user-tie"></i></div>
+        <h3>Trusted Agents</h3>
+        <p>Licensed specialists with an average of 9 years in luxury real estate.</p>
+      </div>
+      <div class="feature-card reveal-up">
+        <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+        <h3>24/7 Support</h3>
+        <p>A dedicated concierge line, day or night, wherever you're based.</p>
+      </div>
+      <div class="feature-card reveal-up">
+        <div class="feature-icon"><i class="fa-solid fa-tags"></i></div>
+        <h3>Affordable Prices</h3>
+        <p>Transparent pricing and negotiation that keeps fees in the open.</p>
+      </div>
+      <div class="feature-card reveal-up">
+        <div class="feature-icon"><i class="fa-solid fa-lock"></i></div>
+        <h3>Secure Payments</h3>
+        <p>Escrow-backed transactions with full legal oversight.</p>
+      </div>
+      <div class="feature-card reveal-up">
+        <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+        <h3>Fast Process</h3>
+        <p>From viewing to keys-in-hand in as few as 21 days.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROPERTY GALLERY ============ -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <p class="eyebrow">Portfolio</p>
+      <h2>Property Gallery</h2>
+    </div>
+
+    <div class="masonry" id="masonryGrid"><!-- injected by JS --></div>
+  </div>
+</section>
+
+<!-- ============ AGENTS ============ -->
+<section class="agents" id="agents">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <p class="eyebrow">Meet The Team</p>
+      <h2>Our Agents</h2>
+    </div>
+
+    <div class="agents-grid" id="agentsGrid"><!-- injected by JS --></div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <p class="eyebrow">Client Stories</p>
+      <h2>What Our Clients Say</h2>
+    </div>
+
+    <div class="testimonial-slider reveal-up">
+      <div class="testimonial-track" id="testimonialTrack"><!-- injected by JS --></div>
+      <div class="testimonial-dots" id="testimonialDots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <p class="eyebrow">What We Do</p>
+      <h2>Our Services</h2>
+    </div>
+
+    <div class="service-grid">
+      <div class="service-card reveal-up"><i class="fa-solid fa-key"></i><h3>Buying Property</h3><p>Guided search, private previews and negotiation on your behalf.</p></div>
+      <div class="service-card reveal-up"><i class="fa-solid fa-house-circle-check"></i><h3>Selling Property</h3><p>Staging, marketing and pricing strategy that gets top offers.</p></div>
+      <div class="service-card reveal-up"><i class="fa-solid fa-file-signature"></i><h3>Renting</h3><p>Curated rentals with flexible terms in every neighborhood.</p></div>
+      <div class="service-card reveal-up"><i class="fa-solid fa-chart-line"></i><h3>Investment</h3><p>Portfolio strategy for buy-to-let and long-term appreciation.</p></div>
+      <div class="service-card reveal-up"><i class="fa-solid fa-scale-balanced"></i><h3>Legal Assistance</h3><p>In-house counsel for contracts, title and closing.</p></div>
+      <div class="service-card reveal-up"><i class="fa-solid fa-hand-holding-dollar"></i><h3>Home Loan</h3><p>Financing partners offering preferential rates for our clients.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CALL TO ACTION ============ -->
+<section class="cta">
+  <div class="cta-bg"></div>
+  <div class="container cta-content reveal-up">
+    <h2>Ready to Buy Your Dream Home?</h2>
+    <p>Talk to a Horizon specialist today — no pressure, just the right options.</p>
+    <div class="cta-buttons">
+      <a href="#contact" class="btn btn-gold btn-lg ripple">Contact Now</a>
+      <a href="#properties" class="btn btn-outline btn-lg ripple">Browse Properties</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT SECTION ============ -->
+<section class="contact" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info reveal-left">
+      <p class="eyebrow">Get In Touch</p>
+      <h2>Let's Find Your Horizon</h2>
+      <p class="section-sub">Reach out and a specialist will get back to you within one business day.</p>
+
+      <ul class="contact-list">
+        <li><i class="fa-solid fa-location-dot"></i><div><strong>Address</strong><span>200 Skyline Avenue, Suite 1400, New York, NY</span></div></li>
+        <li><i class="fa-solid fa-phone"></i><div><strong>Phone</strong><span>+1 (212) 555-0182</span></div></li>
+        <li><i class="fa-solid fa-envelope"></i><div><strong>Email</strong><span>hello@horizonestates.com</span></div></li>
+        <li><i class="fa-solid fa-clock"></i><div><strong>Working Hours</strong><span>Mon – Sat, 9:00 AM – 7:00 PM</span></div></li>
+      </ul>
+
+      <div class="map-wrap">
+        <iframe title="Horizon Estates location map" src="https://www.google.com/maps?q=New%20York&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+
+    <form class="contact-form reveal-right" id="contactForm" novalidate>
+      <div class="form-row">
+        <div class="form-field">
+          <input type="text" id="cName" placeholder=" " required>
+          <label for="cName">Full Name</label>
+          <span class="form-error">Please enter your name</span>
+        </div>
+        <div class="form-field">
+          <input type="email" id="cEmail" placeholder=" " required>
+          <label for="cEmail">Email Address</label>
+          <span class="form-error">Please enter a valid email</span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <input type="tel" id="cPhone" placeholder=" " required>
+          <label for="cPhone">Phone Number</label>
+          <span class="form-error">Please enter your phone</span>
+        </div>
+        <div class="form-field">
+          <select id="cSubject" required>
+            <option value="" disabled selected>Select a topic</option>
+            <option>Buying</option>
+            <option>Selling</option>
+            <option>Renting</option>
+            <option>Investment</option>
+          </select>
+          <label class="select-label" for="cSubject">Subject</label>
+        </div>
+      </div>
+      <div class="form-field">
+        <textarea id="cMessage" rows="5" placeholder=" " required></textarea>
+        <label for="cMessage">Message</label>
+        <span class="form-error">Please enter a message</span>
+      </div>
+      <button type="submit" class="btn btn-gold btn-lg ripple full-width">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+      <p class="form-success" id="formSuccess"><i class="fa-solid fa-circle-check"></i> Message sent — we'll be in touch shortly.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="#home" class="logo">
+        <span class="logo-mark"><i class="fa-solid fa-house"></i></span>
+        <span class="logo-text">Horizon <em>Estates</em></span>
+      </a>
+      <p>Find your dream home today. Luxury real estate, done properly.</p>
+      <div class="social-icons">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#properties">Properties</a></li>
+        <li><a href="#agents">Agents</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Latest Properties</h4>
+      <ul id="footerProperties"><!-- injected by JS --></ul>
+    </div>
+
+    <div class="footer-col newsletter">
+      <h4>Newsletter</h4>
+      <p>New listings, straight to your inbox — no spam, unsubscribe anytime.</p>
+      <form id="newsletterForm" class="newsletter-form">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit" aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; <span id="year"></span> Horizon Estates. All rights reserved.</p>
+    <p>Designed for modern living.</p>
+  </div>
+</footer>
+
+<!-- ============ BACK TO TOP ============ -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script src="js/script.js"></script>
+</body>
+</html>
